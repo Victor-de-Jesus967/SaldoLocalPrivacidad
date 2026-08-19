@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="es-419">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#071d3b">
+    <meta name="description" content="Ayuda y contacto de soporte para Saldo Local.">
+    <title>Soporte | Saldo Local</title>
+    <link rel="icon" href="../icon.png" type="image/png">
+    <style>
+      :root { --navy:#071d3b; --blue:#1155cc; --teal:#006c64; --mint:#dff8f1; --ice:#f4f8fb; --white:#fff; --muted:#53667a; --line:#dbe6ec; }
+      * { box-sizing: border-box; }
+      body { margin:0; color:var(--navy); background:var(--ice); font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.65; }
+      a { color:var(--teal); font-weight:700; text-underline-offset:3px; }
+      a:hover { color:var(--blue); }
+      a:focus-visible { border-radius:6px; outline:3px solid rgba(17,85,204,.3); outline-offset:4px; }
+      .skip-link { position:fixed; top:10px; left:10px; z-index:10; padding:10px 14px; border-radius:10px; color:var(--white); background:var(--navy); transform:translateY(-150%); }
+      .skip-link:focus { transform:translateY(0); }
+      .wrap { width:min(920px,calc(100% - 32px)); margin:0 auto; }
+      nav { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px 0; }
+      .brand { display:inline-flex; align-items:center; gap:10px; color:var(--navy); font-weight:850; text-decoration:none; }
+      .brand img { width:38px; height:38px; border-radius:11px; }
+      .nav-links { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+      .nav-links a { padding:8px 11px; border-radius:10px; color:var(--navy); text-decoration:none; }
+      .nav-links a:hover,.nav-links a[aria-current="page"] { color:var(--teal); background:var(--mint); }
+      main { padding:48px 0 72px; }
+      .hero { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:24px; margin-bottom:30px; }
+      .hero img { width:76px; height:76px; border-radius:22px; box-shadow:0 14px 30px rgba(0,98,93,.2); }
+      .eyebrow { margin:0 0 5px; color:var(--teal); font-size:.8rem; font-weight:850; letter-spacing:.14em; }
+      h1 { margin:0; font-size:clamp(2.5rem,7vw,4.6rem); line-height:1; letter-spacing:-.05em; }
+      .lead { max-width:720px; margin:14px 0 0; color:var(--muted); font-size:1.08rem; }
+      .panel { overflow:hidden; border:1px solid var(--line); border-radius:24px; background:var(--white); box-shadow:0 20px 60px rgba(7,29,59,.08); }
+      section { padding:28px 32px; border-top:1px solid var(--line); }
+      section:first-child { border-top:0; }
+      h2 { margin:0 0 12px; font-size:1.3rem; }
+      p { margin:0 0 12px; }
+      p:last-child { margin-bottom:0; }
+      ol,ul { margin:10px 0 0; padding-left:24px; }
+      li { margin:8px 0; padding-left:4px; }
+      .contact { color:#064a46; background:var(--mint); }
+      .contact a { overflow-wrap:anywhere; }
+      footer { display:flex; justify-content:space-between; gap:20px; padding:26px 0 0; color:var(--muted); font-size:.92rem; }
+      footer p { margin:0; }
+      @media (max-width:620px) {
+        nav { align-items:flex-start; }
+        .brand span { display:none; }
+        .nav-links a { padding:8px; font-size:.9rem; }
+        main { padding-top:30px; }
+        .hero { align-items:start; gap:16px; }
+        .hero img { width:58px; height:58px; border-radius:17px; }
+        section { padding:24px 22px; }
+        footer { flex-direction:column; gap:5px; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <nav class="wrap" aria-label="Navegación principal">
+      <a class="brand" href="../"><img src="../icon.png" alt=""><span>Saldo Local</span></a>
+      <div class="nav-links">
+        <a href="../">Inicio</a>
+        <a href="../privacidad/">Privacidad</a>
+        <a href="./" aria-current="page">Soporte</a>
+      </div>
+    </nav>
+
+    <main class="wrap" id="contenido">
+      <header class="hero">
+        <img src="../icon.png" alt="Icono de Saldo Local">
+        <div>
+          <p class="eyebrow">CENTRO DE AYUDA</p>
+          <h1>Soporte</h1>
+          <p class="lead">Información para usar Saldo Local y resolver dudas sobre el registro local de tus movimientos.</p>
+        </div>
+      </header>
+
+      <div class="panel">
+        <section>
+          <h2>Registrar, editar o eliminar un movimiento</h2>
+          <p>Puedes crear movimientos manualmente desde la aplicación. En la lista de movimientos, utiliza las opciones de cada registro para editarlo o eliminarlo.</p>
+        </section>
+        <section>
+          <h2>Detección automática de notificaciones</h2>
+          <p>Esta función es opcional. Para utilizarla, abre los ajustes de Saldo Local y concede el acceso a notificaciones cuando Android lo solicite.</p>
+          <ul>
+            <li>La detección solo empieza después de tu autorización expresa.</li>
+            <li>Las notificaciones que no parecen financieras se descartan.</li>
+            <li>Los movimientos ambiguos pueden aparecer en la sección de revisión para que los confirmes o descartes.</li>
+            <li>Puedes revocar el acceso en cualquier momento desde los ajustes de Android.</li>
+          </ul>
+        </section>
+        <section>
+          <h2>Si un movimiento no se detecta correctamente</h2>
+          <ol>
+            <li>Comprueba que el acceso a notificaciones siga habilitado para Saldo Local.</li>
+            <li>Confirma que la aplicación bancaria haya mostrado una notificación con el monto del movimiento.</li>
+            <li>Revisa los movimientos pendientes dentro de Saldo Local.</li>
+            <li>Si es necesario, registra el movimiento manualmente.</li>
+          </ol>
+        </section>
+        <section>
+          <h2>Privacidad y eliminación</h2>
+          <p>Saldo Local funciona sin cuenta y conserva los registros en el dispositivo. Consulta la <a href="../privacidad/">Política de Privacidad</a> o sigue la guía para <a href="../eliminar-datos/">eliminar tus datos</a>.</p>
+        </section>
+        <section class="contact">
+          <h2>¿Necesitas ayuda adicional?</h2>
+          <p>Escribe a <a href="mailto:victor@victordejesus.dev">victor@victordejesus.dev</a>. Incluye una descripción del problema y la versión de Android; no envíes contraseñas, NIP, CVV ni credenciales bancarias.</p>
+        </section>
+      </div>
+
+      <footer>
+        <p>Saldo Local · Control local de ingresos y gastos</p>
+        <a href="../">Volver al inicio</a>
+      </footer>
+    </main>
+  </body>
+</html>

@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="es-419">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#071d3b">
+    <meta name="description" content="Sitio oficial de Saldo Local, aplicación privada para registrar ingresos y gastos directamente en tu dispositivo Android.">
+    <title>Saldo Local | Control privado de ingresos y gastos</title>
+    <link rel="icon" href="icon.png" type="image/png">
+    <style>
+      :root {
+        --navy: #071d3b;
+        --blue: #1155cc;
+        --teal: #007f79;
+        --teal-dark: #00625d;
+        --mint: #dff8f1;
+        --ice: #f4f8fb;
+        --white: #ffffff;
+        --muted: #53667a;
+        --line: #dbe6ec;
+        --shadow: 0 22px 70px rgba(7, 29, 59, 0.12);
+      }
+
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        color: var(--navy);
+        background: var(--white);
+        font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        line-height: 1.6;
+      }
+      a { color: var(--teal-dark); font-weight: 700; text-underline-offset: 3px; }
+      a:hover { color: var(--blue); }
+      a:focus-visible, .button:focus-visible {
+        border-radius: 8px;
+        outline: 3px solid rgba(17, 85, 204, 0.3);
+        outline-offset: 4px;
+      }
+      .skip-link {
+        position: fixed;
+        top: 10px;
+        left: 10px;
+        z-index: 20;
+        padding: 10px 14px;
+        border-radius: 10px;
+        color: var(--white);
+        background: var(--navy);
+        transform: translateY(-150%);
+      }
+      .skip-link:focus { transform: translateY(0); }
+      .wrap { width: min(1120px, calc(100% - 32px)); margin: 0 auto; }
+      .site-header {
+        position: relative;
+        z-index: 2;
+        border-bottom: 1px solid rgba(219, 230, 236, 0.78);
+        background: rgba(255, 255, 255, 0.96);
+      }
+      nav {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 24px;
+        min-height: 76px;
+      }
+      .brand { display: inline-flex; align-items: center; gap: 12px; color: var(--navy); text-decoration: none; }
+      .brand img { width: 42px; height: 42px; border-radius: 13px; box-shadow: 0 8px 20px rgba(0, 98, 93, 0.2); }
+      .brand span { font-size: 1.05rem; font-weight: 850; }
+      .nav-links { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 8px; }
+      .nav-links a { padding: 9px 12px; border-radius: 10px; color: var(--navy); text-decoration: none; }
+      .nav-links a:hover { color: var(--teal-dark); background: var(--mint); }
+      .nav-links a[aria-current="page"] { color: var(--teal-dark); background: var(--mint); }
+      .hero {
+        position: relative;
+        overflow: hidden;
+        padding: 86px 0 76px;
+        background:
+          radial-gradient(circle at 88% 18%, rgba(53, 206, 181, 0.25), transparent 24rem),
+          linear-gradient(145deg, #f8fbfd 0%, #eef9f7 100%);
+      }
+      .hero::after {
+        position: absolute;
+        right: -120px;
+        bottom: -190px;
+        width: 430px;
+        height: 430px;
+        border: 1px solid rgba(0, 127, 121, 0.16);
+        border-radius: 50%;
+        content: "";
+      }
+      .hero-grid { position: relative; z-index: 1; display: grid; grid-template-columns: 1.25fr 0.75fr; align-items: center; gap: 64px; }
+      .eyebrow { margin: 0 0 14px; color: var(--teal-dark); font-size: 0.8rem; font-weight: 850; letter-spacing: 0.15em; }
+      h1 { max-width: 760px; margin: 0; font-size: clamp(2.7rem, 7vw, 5.6rem); line-height: 0.98; letter-spacing: -0.055em; }
+      .lead { max-width: 680px; margin: 24px 0 0; color: var(--muted); font-size: clamp(1.05rem, 2vw, 1.28rem); }
+      .actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+      .button { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 12px 18px; border: 1px solid var(--navy); border-radius: 13px; color: var(--navy); font-weight: 800; text-decoration: none; transition: transform 160ms ease, box-shadow 160ms ease; }
+      .button:hover { color: var(--navy); transform: translateY(-2px); box-shadow: 0 12px 28px rgba(7, 29, 59, 0.12); }
+      .button.primary { border-color: var(--teal-dark); color: var(--white); background: var(--teal-dark); }
+      .button.primary:hover { color: var(--white); background: #004e4a; }
+      .privacy-card { padding: 34px; border: 1px solid rgba(0, 127, 121, 0.2); border-radius: 28px; background: rgba(255, 255, 255, 0.86); box-shadow: var(--shadow); backdrop-filter: blur(10px); }
+      .privacy-card img { width: 92px; height: 92px; border-radius: 27px; box-shadow: 0 16px 34px rgba(0, 98, 93, 0.24); }
+      .privacy-card h2 { margin: 26px 0 8px; font-size: 1.45rem; }
+      .privacy-card p { margin: 0; color: var(--muted); }
+      .status { display: flex; gap: 9px; align-items: center; margin-top: 22px; color: var(--teal-dark); font-size: 0.92rem; font-weight: 800; }
+      .status::before { width: 10px; height: 10px; border-radius: 50%; background: #21a895; box-shadow: 0 0 0 5px rgba(33, 168, 149, 0.13); content: ""; }
+      section { padding: 76px 0; }
+      .section-heading { max-width: 720px; margin-bottom: 34px; }
+      .section-heading h2 { margin: 0 0 10px; font-size: clamp(2rem, 4vw, 3rem); line-height: 1.08; letter-spacing: -0.035em; }
+      .section-heading p { margin: 0; color: var(--muted); font-size: 1.08rem; }
+      .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+      .feature { min-height: 240px; padding: 28px; border: 1px solid var(--line); border-radius: 22px; background: var(--white); }
+      .feature-number { display: inline-grid; width: 38px; height: 38px; place-items: center; border-radius: 11px; color: var(--teal-dark); background: var(--mint); font-weight: 900; }
+      .feature h3 { margin: 32px 0 10px; font-size: 1.2rem; }
+      .feature p { margin: 0; color: var(--muted); }
+      .privacy { background: var(--navy); }
+      .privacy-panel { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 40px; padding: 42px; border: 1px solid rgba(223, 248, 241, 0.18); border-radius: 26px; color: var(--white); background: linear-gradient(135deg, rgba(0, 127, 121, 0.3), rgba(17, 85, 204, 0.15)); }
+      .privacy-panel h2 { margin: 0 0 12px; font-size: clamp(1.8rem, 4vw, 2.8rem); line-height: 1.08; }
+      .privacy-panel p { max-width: 700px; margin: 0; color: #d8e4ee; }
+      .privacy-panel .button { border-color: #8ce5d7; color: var(--navy); background: #8ce5d7; }
+      .contact-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+      .contact-card { padding: 28px; border: 1px solid var(--line); border-radius: 20px; background: var(--ice); }
+      .contact-card h3 { margin: 0 0 8px; }
+      .contact-card p { margin: 0 0 14px; color: var(--muted); }
+      footer { border-top: 1px solid var(--line); background: var(--ice); }
+      .footer-inner { display: flex; justify-content: space-between; gap: 20px; padding: 28px 0; color: var(--muted); font-size: 0.92rem; }
+      .footer-inner p { margin: 0; }
+      @media (max-width: 800px) {
+        .hero-grid, .privacy-panel { grid-template-columns: 1fr; }
+        .privacy-card { max-width: 480px; }
+        .features { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 620px) {
+        nav { align-items: flex-start; padding: 16px 0; }
+        .brand span { display: none; }
+        .nav-links { gap: 2px; }
+        .nav-links a { padding: 8px; font-size: 0.9rem; }
+        .hero { padding: 60px 0; }
+        .hero-grid { gap: 38px; }
+        section { padding: 58px 0; }
+        .privacy-panel { padding: 28px; }
+        .contact-grid { grid-template-columns: 1fr; }
+        .footer-inner { flex-direction: column; gap: 6px; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        .button { transition: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <header class="site-header">
+      <nav class="wrap" aria-label="Navegación principal">
+        <a class="brand" href="./" aria-current="page"><img src="icon.png" alt=""><span>Saldo Local</span></a>
+        <div class="nav-links">
+          <a href="./" aria-current="page">Inicio</a>
+          <a href="privacidad/">Privacidad</a>
+          <a href="soporte/">Soporte</a>
+        </div>
+      </nav>
+    </header>
+
+    <main id="contenido">
+      <section class="hero">
+        <div class="wrap hero-grid">
+          <div>
+            <p class="eyebrow">CONTROL FINANCIERO PRIVADO</p>
+            <h1>Tus finanzas, en tu dispositivo.</h1>
+            <p class="lead">Saldo Local te ayuda a registrar ingresos y gastos, revisar movimientos y entender tu balance sin crear una cuenta ni enviar tu información financiera a servidores del desarrollador.</p>
+            <div class="actions">
+              <a class="button primary" href="privacidad/">Conocer la privacidad</a>
+              <a class="button" href="soporte/">Obtener soporte</a>
+            </div>
+          </div>
+          <aside class="privacy-card" aria-label="Resumen de privacidad">
+            <img src="icon.png" alt="Icono de Saldo Local">
+            <h2>Diseñada para funcionar localmente</h2>
+            <p>Tus movimientos permanecen en la base de datos privada de la aplicación dentro de tu dispositivo Android.</p>
+            <div class="status">Sin cuentas, anuncios ni analítica</div>
+          </aside>
+        </div>
+      </section>
+
+      <section aria-labelledby="funciones">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">SIMPLE Y TRANSPARENTE</p>
+            <h2 id="funciones">Lo esencial para llevar tu saldo</h2>
+            <p>Herramientas enfocadas en registrar y revisar tu actividad financiera cotidiana.</p>
+          </div>
+          <div class="features">
+            <article class="feature">
+              <span class="feature-number">01</span>
+              <h3>Registro de movimientos</h3>
+              <p>Captura ingresos y gastos manualmente, clasifícalos y consulta tus movimientos recientes.</p>
+            </article>
+            <article class="feature">
+              <span class="feature-number">02</span>
+              <h3>Detección opcional</h3>
+              <p>Si tú lo autorizas, la app puede detectar localmente movimientos financieros a partir de notificaciones.</p>
+            </article>
+            <article class="feature">
+              <span class="feature-number">03</span>
+              <h3>Control en tus manos</h3>
+              <p>Puedes editar o eliminar movimientos, revocar el acceso a notificaciones o borrar todos los datos de la app.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="privacy" aria-labelledby="privacidad-resumen">
+        <div class="wrap privacy-panel">
+          <div>
+            <h2 id="privacidad-resumen">Privacidad desde el diseño</h2>
+            <p>Saldo Local no utiliza cuentas, servidores propios, publicidad, analítica ni rastreadores. Consulta la política completa para conocer qué información trata la app y cómo puedes eliminarla.</p>
+          </div>
+          <a class="button" href="privacidad/">Leer la política</a>
+        </div>
+      </section>
+
+      <section aria-labelledby="ayuda">
+        <div class="wrap">
+          <div class="section-heading">
+            <p class="eyebrow">AYUDA Y TRANSPARENCIA</p>
+            <h2 id="ayuda">Recursos para ti</h2>
+          </div>
+          <div class="contact-grid">
+            <article class="contact-card">
+              <h3>Soporte</h3>
+              <p>Resuelve preguntas sobre la detección de notificaciones, el registro y la revisión de movimientos.</p>
+              <a href="soporte/">Ir a soporte</a>
+            </article>
+            <article class="contact-card">
+              <h3>Eliminar tus datos</h3>
+              <p>Consulta las opciones para borrar movimientos o retirar todos los datos almacenados en el dispositivo.</p>
+              <a href="eliminar-datos/">Ver instrucciones</a>
+            </article>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap footer-inner">
+        <p>© 2026 Saldo Local · Control local de ingresos y gastos</p>
+        <p><a href="mailto:victor@victordejesus.dev">victor@victordejesus.dev</a></p>
+      </div>
+    </footer>
+  </body>
+</html>

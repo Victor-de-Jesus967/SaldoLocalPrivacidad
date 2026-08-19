@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="es-419">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="color-scheme" content="light">
+    <meta name="theme-color" content="#071d3b">
+    <meta name="description" content="Instrucciones para eliminar los datos locales de Saldo Local.">
+    <title>Eliminar datos | Saldo Local</title>
+    <link rel="icon" href="../icon.png" type="image/png">
+    <style>
+      :root { --navy:#071d3b; --blue:#1155cc; --teal:#006c64; --mint:#dff8f1; --ice:#f4f8fb; --white:#fff; --muted:#53667a; --line:#dbe6ec; }
+      * { box-sizing:border-box; }
+      body { margin:0; color:var(--navy); background:var(--ice); font-family:ui-sans-serif,system-ui,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif; line-height:1.65; }
+      a { color:var(--teal); font-weight:700; text-underline-offset:3px; }
+      a:hover { color:var(--blue); }
+      a:focus-visible { border-radius:6px; outline:3px solid rgba(17,85,204,.3); outline-offset:4px; }
+      .skip-link { position:fixed; top:10px; left:10px; z-index:10; padding:10px 14px; border-radius:10px; color:var(--white); background:var(--navy); transform:translateY(-150%); }
+      .skip-link:focus { transform:translateY(0); }
+      .wrap { width:min(920px,calc(100% - 32px)); margin:0 auto; }
+      nav { display:flex; align-items:center; justify-content:space-between; gap:20px; padding:22px 0; }
+      .brand { display:inline-flex; align-items:center; gap:10px; color:var(--navy); font-weight:850; text-decoration:none; }
+      .brand img { width:38px; height:38px; border-radius:11px; }
+      .nav-links { display:flex; flex-wrap:wrap; justify-content:flex-end; gap:6px; }
+      .nav-links a { padding:8px 11px; border-radius:10px; color:var(--navy); text-decoration:none; }
+      .nav-links a:hover { color:var(--teal); background:var(--mint); }
+      main { padding:48px 0 72px; }
+      .hero { display:grid; grid-template-columns:auto 1fr; align-items:center; gap:24px; margin-bottom:30px; }
+      .hero img { width:76px; height:76px; border-radius:22px; box-shadow:0 14px 30px rgba(0,98,93,.2); }
+      .eyebrow { margin:0 0 5px; color:var(--teal); font-size:.8rem; font-weight:850; letter-spacing:.14em; }
+      h1 { margin:0; font-size:clamp(2.3rem,7vw,4.4rem); line-height:1; letter-spacing:-.05em; }
+      .lead { max-width:740px; margin:14px 0 0; color:var(--muted); font-size:1.08rem; }
+      .notice { margin-bottom:20px; padding:22px 24px; border:1px solid #a7ded4; border-radius:18px; color:#064a46; background:var(--mint); }
+      .notice strong { display:block; margin-bottom:5px; }
+      .notice p { margin:0; }
+      .panel { overflow:hidden; border:1px solid var(--line); border-radius:24px; background:var(--white); box-shadow:0 20px 60px rgba(7,29,59,.08); }
+      section { padding:28px 32px; border-top:1px solid var(--line); }
+      section:first-child { border-top:0; }
+      h2 { margin:0 0 12px; font-size:1.3rem; }
+      p { margin:0 0 12px; }
+      p:last-child { margin-bottom:0; }
+      ol,ul { margin:10px 0 0; padding-left:24px; }
+      li { margin:8px 0; padding-left:4px; }
+      .step { display:grid; grid-template-columns:auto 1fr; gap:16px; align-items:start; }
+      .number { display:grid; width:38px; height:38px; place-items:center; border-radius:11px; color:var(--teal); background:var(--mint); font-weight:900; }
+      .step h2 { margin-top:5px; }
+      .muted { color:var(--muted); }
+      footer { display:flex; justify-content:space-between; gap:20px; padding:26px 0 0; color:var(--muted); font-size:.92rem; }
+      footer p { margin:0; }
+      @media (max-width:620px) {
+        nav { align-items:flex-start; }
+        .brand span { display:none; }
+        .nav-links a { padding:8px; font-size:.9rem; }
+        main { padding-top:30px; }
+        .hero { align-items:start; gap:16px; }
+        .hero img { width:58px; height:58px; border-radius:17px; }
+        section { padding:24px 22px; }
+        .step { gap:12px; }
+        footer { flex-direction:column; gap:5px; }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#contenido">Saltar al contenido</a>
+    <nav class="wrap" aria-label="Navegación principal">
+      <a class="brand" href="../"><img src="../icon.png" alt=""><span>Saldo Local</span></a>
+      <div class="nav-links">
+        <a href="../">Inicio</a>
+        <a href="../privacidad/">Privacidad</a>
+        <a href="../soporte/">Soporte</a>
+      </div>
+    </nav>
+
+    <main class="wrap" id="contenido">
+      <header class="hero">
+        <img src="../icon.png" alt="Icono de Saldo Local">
+        <div>
+          <p class="eyebrow">CONTROL DE TUS DATOS</p>
+          <h1>Eliminar datos</h1>
+          <p class="lead">Saldo Local no crea cuentas ni guarda tus movimientos en servidores del desarrollador. Los datos de la aplicación permanecen en tu dispositivo Android.</p>
+        </div>
+      </header>
+
+      <aside class="notice" role="note">
+        <strong>No necesitas enviar una solicitud para borrar datos remotos.</strong>
+        <p>El desarrollador no conserva una copia remota de tus registros y, por lo tanto, no puede consultarlos ni eliminarlos por ti.</p>
+      </aside>
+
+      <div class="panel">
+        <section class="step">
+          <span class="number">1</span>
+          <div>
+            <h2>Eliminar movimientos individuales</h2>
+            <p>Abre la lista de movimientos en Saldo Local y utiliza la opción de eliminar del registro que quieras borrar. La aplicación solicitará confirmación antes de eliminarlo.</p>
+          </div>
+        </section>
+        <section class="step">
+          <span class="number">2</span>
+          <div>
+            <h2>Borrar todos los datos desde Android</h2>
+            <p>En tu dispositivo, abre <strong>Ajustes</strong>, busca <strong>Aplicaciones</strong> o <strong>Administrar aplicaciones</strong>, selecciona <strong>Saldo Local</strong> y utiliza la opción <strong>Borrar datos</strong> o <strong>Borrar almacenamiento</strong>.</p>
+            <p class="muted">Los nombres de las opciones pueden variar según la marca del dispositivo y la versión de Android.</p>
+          </div>
+        </section>
+        <section class="step">
+          <span class="number">3</span>
+          <div>
+            <h2>Desinstalar la aplicación</h2>
+            <p>También puedes desinstalar Saldo Local. Android eliminará el almacenamiento privado de la aplicación del dispositivo.</p>
+          </div>
+        </section>
+        <section>
+          <h2>Revocar el acceso a notificaciones</h2>
+          <p>Si solo quieres detener la detección automática, revoca el acceso a notificaciones de Saldo Local desde los ajustes de Android. Esto impide recibir notificaciones nuevas, pero no elimina los movimientos que ya estén guardados.</p>
+        </section>
+        <section>
+          <h2>Antes de eliminar</h2>
+          <p>La eliminación de movimientos, el borrado del almacenamiento o la desinstalación pueden ser permanentes. Como el desarrollador no conserva copias remotas, no puede recuperar información eliminada.</p>
+        </section>
+        <section>
+          <h2>Contacto</h2>
+          <p>Si tienes dudas sobre privacidad o estas instrucciones, escribe a <a href="mailto:victor@victordejesus.dev">victor@victordejesus.dev</a>. Consulta también la <a href="../privacidad/">Política de Privacidad</a>.</p>
+        </section>
+      </div>
+
+      <footer>
+        <p>Saldo Local · Control local de ingresos y gastos</p>
+        <a href="../">Volver al inicio</a>
+      </footer>
+    </main>
+  </body>
+</html>
